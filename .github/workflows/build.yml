@@ -6,7 +6,6 @@ on:
   pull_request:
     branches: [ main ]
 
-
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -20,21 +19,20 @@ jobs:
           distribution: 'temurin'
           java-version: '25'
 
-      - name: Compile main sources
+      - name: Compile all sources (main + test)
         run: |
           mkdir -p out
           javac --enable-preview --release 25 -d out $(find src -name "*.java")
 
-      - name: Compile test suite
+      - name: Run pure Java assertion test suite
         run: |
-          mkdir -p out/test
-          javac --enable-preview --release 25 -cp out/main -d out/test $(find test -name "*.java")
+          java -ea --enable-preview -cp out test.TaskTrackerTestSuite
 
       - name: Smoke test CLI commands
         run: |
           TEMP_JSON="$(mktemp /tmp/tasks-smoke-XXXXXX.json)"
           rm -f "$TEMP_JSON"
-          java --enable-preview -Dtask.storage="$TEMP_JSON" -cp out/main Main add "CI smoke test task"
-          java --enable-preview -Dtask.storage="$TEMP_JSON" -cp out/main Main mark-done 1
-          java --enable-preview -Dtask.storage="$TEMP_JSON" -cp out/main Main list done
+          java --enable-preview -Dtask.storage="$TEMP_JSON" -cp out Main add "CI smoke test task"
+          java --enable-preview -Dtask.storage="$TEMP_JSON" -cp out Main mark-done 1
+          java --enable-preview -Dtask.storage="$TEMP_JSON" -cp out Main list done
           rm -f "$TEMP_JSON"
