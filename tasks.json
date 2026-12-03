@@ -1,0 +1,16 @@
+[
+{
+  "id": 1,
+  "description": "Build Task Tracker CLI",
+  "status": "todo",
+  "createdAt": "2026-12-03T15:19:54.9842614",
+  "updatedAt": "2026-12-03T15:19:54.9842614"
+},
+{
+  "id": 2,
+  "description": "Fix bug",
+  "status": "todo",
+  "createdAt": "2026-12-03T15:31:51.6291941",
+  "updatedAt": "2026-12-03T15:31:51.6291941"
+}
+]
