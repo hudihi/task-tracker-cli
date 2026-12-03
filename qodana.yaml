@@ -24,6 +24,9 @@ profile:
 #      - <path/where/not/run/inspection>
 
 projectJDK: "25" #(Applied in CI/CD pipeline)
+bootstrap: |
+  mkdir -p out
+  javac --enable-preview --release 25 -d out $(find src -name "*.java")
 
 #Execute shell command before Qodana execution (Applied in CI/CD pipeline)
 #bootstrap: sh ./prepare-qodana.sh
@@ -51,3 +54,4 @@ projectJDK: "25" #(Applied in CI/CD pipeline)
 #Qodana supports other languages, for example, Python, JavaScript, TypeScript, Go, C#, PHP
 #For all supported languages see https://www.jetbrains.com/help/qodana/linters.html
 linter: jetbrains/qodana-jvm-community:2026.2
+
