@@ -1,6 +1,6 @@
 # Task Tracker CLI (Pure Java 21+ / 25+)
 
-A zero-dependency command-line and interactive task management tool built in pure Java—without external frameworks or third-party JSON libraries. Inspired by the [roadmap.sh Task Tracker](https://roadmap.sh/projects/task-tracker) specification, engineered with **Data-Oriented Programming**, **Functional Combinators**, **Project Loom (Virtual Threads & Structured Concurrency)**, and **crash-safe atomic JSON persistence**.
+A zero-dependency command-line and interactive task management tool built in pure Java without external frameworks or third-party JSON libraries. Inspired by the [roadmap.sh Task Tracker](https://roadmap.sh/projects/task-tracker) specification, engineered with **Data-Oriented Programming**, **Functional Combinators**, **Project Loom (Virtual Threads & Structured Concurrency)**, and **crash-safe atomic JSON persistence**.
 
 ---
 
